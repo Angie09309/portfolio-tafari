@@ -23,8 +23,8 @@ const observer = new IntersectionObserver((entries) => {
 
       navLinks.forEach((a) => {
         const isActive = a.getAttribute("href") === "#" + currentId;
-        a.style.color = isActive ? "ACTIVE_COLOR" : "";
-        a.style.background = isActive ? "ACTIVE_BG" : "";
+        a.style.color = isActive ? ACTIVE_COLOR : "";
+        a.style.background = isActive ? ACTIVE_BG : "";
       });
     }
   });
@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Forzar el resaltado del primer enlace (Inicio/Hero) al cargar
     const firstLink = document.querySelector('.nav-links a[href="#hero"]');
     if (firstLink) {
-      firstLink.style.color = "ACTIVE_COLOR";
-      firstLink.style.background = "ACTIVE_BG";
+      firstLink.style.color = ACTIVE_COLOR;
+      firstLink.style.background = ACTIVE_BG;
     }
   }
 
@@ -67,6 +67,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// ── FUNCIONES REUTILIZABLES DE ESTADO DE VALIDACIÓN (Cambio 3) ──
+function markAsInvalid(element) {
+  if (!element) return;
+  element.style.borderColor = ERROR_COLOR;
+  element.setAttribute("aria-invalid", "true");
+}
+
+function clearInvalid(element) {
+  if (!element) return;
+  element.style.borderColor = "";
+  element.removeAttribute("aria-invalid");
+}
+
+// ── MANEJO DEL BOTÓN DE ENVÍO Y VALIDACIÓN (HU-05) ──
 async function handleSend(event) {
   event.preventDefault();
 
@@ -77,9 +91,9 @@ async function handleSend(event) {
   const email = document.getElementById("contact-email");
   const message = document.getElementById("contact-message");
 
-  // Validar campos obligatorios
+  // Limpiar estados previos
   [name, email, message].forEach((el) => {
-    el.style.borderColor = "";
+    clearInvalid(el);
   });
 
   const errors = [];
@@ -100,7 +114,7 @@ async function handleSend(event) {
 
   if (errors.length > 0) {
     errors.forEach((el) => {
-      el.style.borderColor = "ERROR_COLOR";
+      markAsInvalid(el);
     });
 
     errors[0].focus();
