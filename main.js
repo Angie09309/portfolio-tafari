@@ -1,3 +1,8 @@
+// ── CONSTANTES REUTILIZABLES (Cambio 2) ──
+const ERROR_COLOR = "#ef4444";
+const ACTIVE_COLOR = "var(--text)";
+const ACTIVE_BG = "rgba(0,0,0,0.06)";
+
 // ── ANIMACIONES DE SCROLL Y MENÚ ACTIVO (Intersection Observer) ──
 const navLinks = document.querySelectorAll(".nav-links a");
 
@@ -18,8 +23,8 @@ const observer = new IntersectionObserver((entries) => {
 
       navLinks.forEach((a) => {
         const isActive = a.getAttribute("href") === "#" + currentId;
-        a.style.color = isActive ? "var(--text)" : "";
-        a.style.background = isActive ? "rgba(0,0,0,0.06)" : "";
+        a.style.color = isActive ? "ACTIVE_COLOR" : "";
+        a.style.background = isActive ? "ACTIVE_BG" : "";
       });
     }
   });
@@ -50,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Forzar el resaltado del primer enlace (Inicio/Hero) al cargar
     const firstLink = document.querySelector('.nav-links a[href="#hero"]');
     if (firstLink) {
-      firstLink.style.color = "var(--text)";
-      firstLink.style.background = "rgba(0,0,0,0.06)";
+      firstLink.style.color = "ACTIVE_COLOR";
+      firstLink.style.background = "ACTIVE_BG";
     }
   }
 
@@ -95,7 +100,7 @@ async function handleSend(event) {
 
   if (errors.length > 0) {
     errors.forEach((el) => {
-      el.style.borderColor = "#ef4444";
+      el.style.borderColor = "ERROR_COLOR";
     });
 
     errors[0].focus();
