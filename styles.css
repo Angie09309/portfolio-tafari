@@ -30,6 +30,8 @@
   --btn-muted: #c8c6d4; /* Color de botones secundarios */
   --radius: 24px; /* Radio de curvatura estándar para tarjetas */
   --nav-h: 72px; /* Altura de referencia para la barra de navegación */
+  --shadow-sm: 0 4px 32px rgba(120, 100, 200, 0.1);
+  --shadow-md: 0 12px 40px rgba(120, 100, 200, 0.14);
 }
 
 /* Permite que el salto entre secciones a través de los enlaces sea suave en lugar de abrupto */
