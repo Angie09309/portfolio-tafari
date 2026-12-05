@@ -80,6 +80,52 @@ function clearInvalid(element) {
   element.removeAttribute("aria-invalid");
 }
 
+// ── VALIDACIONES MODULARIZADAS (Cambio 4) ──
+function validateName(input) {
+  const isValid = Boolean(input && input.value.trim());
+  if (!isValid) {
+    markAsInvalid(input);
+  } else {
+    clearInvalid(input);
+  }
+  return isValid;
+}
+
+function validateEmail(input) {
+  const value = input ? input.value.trim() : "";
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const isValid = Boolean(value && emailRegex.test(value));
+
+  if (!isValid) {
+    markAsInvalid(input);
+  } else {
+    clearInvalid(input);
+  }
+  return isValid;
+}
+
+function validateMessage(input) {
+  const value = input ? input.value.trim() : "";
+  const isValid = value.length >= 10;
+
+  if (!isValid) {
+    markAsInvalid(input);
+  } else {
+    clearInvalid(input);
+  }
+  return isValid;
+}
+
+function validateContactForm(nameInput, emailInput, messageInput) {
+  const invalidFields = [];
+
+  if (!validateName(nameInput)) invalidFields.push(nameInput);
+  if (!validateEmail(emailInput)) invalidFields.push(emailInput);
+  if (!validateMessage(messageInput)) invalidFields.push(messageInput);
+
+  return invalidFields;
+}
+
 // ── MANEJO DEL BOTÓN DE ENVÍO Y VALIDACIÓN (HU-05) ──
 async function handleSend(event) {
   event.preventDefault();
@@ -91,32 +137,9 @@ async function handleSend(event) {
   const email = document.getElementById("contact-email");
   const message = document.getElementById("contact-message");
 
-  // Limpiar estados previos
-  [name, email, message].forEach((el) => {
-    clearInvalid(el);
-  });
-
-  const errors = [];
-
-  if (!name.value.trim()) {
-    errors.push(name);
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
-    errors.push(email);
-  }
-
-  if (!message.value.trim() || message.value.trim().length < 10) {
-    errors.push(message);
-  }
+  const errors = validateContactForm(name, email, message);
 
   if (errors.length > 0) {
-    errors.forEach((el) => {
-      markAsInvalid(el);
-    });
-
     errors[0].focus();
     return;
   }
@@ -141,6 +164,7 @@ async function handleSend(event) {
 
     alert("¡Mensaje enviado correctamente!");
     form.reset();
+    [name, email, message].forEach(clearInvalid);
   } catch (error) {
     alert("No se pudo enviar el mensaje. Inténtalo nuevamente.");
   } finally {
@@ -148,8 +172,6 @@ async function handleSend(event) {
     btn.innerHTML = originalContent;
   }
 }
-
-// ── MANEJO DEL BOTÓN DE ENVÍO Y VALIDACIÓN (HU-05) ──
 
 // Mostrar y ocultar detalles de los proyectos
 document.addEventListener("click", (event) => {
