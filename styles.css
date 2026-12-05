@@ -1290,3 +1290,10 @@ footer {
     transform: none;
   }
 }
+
+/* Clase reutilizable para tarjetas (Cambio 5) */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+}
